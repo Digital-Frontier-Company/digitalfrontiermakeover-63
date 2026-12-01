@@ -1,5 +1,6 @@
 import { useLocation, Link } from "react-router-dom";
 import PageLayout from "@/components/layout/PageLayout";
+import { Button } from "@/components/ui/button";
 import { TAVUS_DEPLOYMENT_ID, TAVUS_OVERRIDE_CONFIG } from "@/lib/tavus";
 import { Mic, MessageSquareQuote, Users, ArrowRight } from "lucide-react";
 
@@ -37,6 +38,19 @@ const Voices = () => {
               ) : (
                 <div className="flex h-full items-center justify-center p-6 text-slate-300">The live agent isn't set up yet.</div>
               )}
+            </div>
+            <div className="mt-6 flex flex-col items-start gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h3 className="font-heading text-xl font-semibold text-foreground">Can’t start a conversation?</h3>
+                <p className="mt-1 text-muted-foreground">Send our team a message instead.</p>
+              </div>
+              <Button asChild size="lg" className="w-full shrink-0 sm:w-auto">
+                <Link to="/contact">
+                  <MessageSquareQuote aria-hidden="true" className="mr-2 h-4 w-4" />
+                  Contact our team
+                  <ArrowRight aria-hidden="true" className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
             </div>
           </section>
           <div className="grid md:grid-cols-3 gap-6 mb-16">
