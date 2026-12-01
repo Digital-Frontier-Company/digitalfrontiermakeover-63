@@ -1,5 +1,6 @@
 
 import { createRoot } from 'react-dom/client';
+import '@tavus/embed';
 import App from './App.tsx';
 import './index.css';
 

@@ -1,5 +1,6 @@
 import { useLocation, Link } from "react-router-dom";
 import PageLayout from "@/components/layout/PageLayout";
+import { TAVUS_DEPLOYMENT_ID, TAVUS_OVERRIDE_CONFIG } from "@/lib/tavus";
 import { Mic, MessageSquareQuote, Users, ArrowRight } from "lucide-react";
 
 const pillars = [
@@ -27,6 +28,17 @@ const Voices = () => {
           <p className="text-lg text-slate-300 max-w-2xl mb-14">
             Voices is where we share the stories, lessons and ideas of the clients, partners and community members building with us.
           </p>
+          <section aria-labelledby="voices-live" className="mb-16">
+            <h2 id="voices-live" className="font-heading text-2xl md:text-3xl font-bold text-white mb-2">Talk to our agent</h2>
+            <p className="text-slate-300 mb-6">Press start, allow your camera and microphone, and ask anything.</p>
+            <div className="w-full aspect-[9/16] md:aspect-video max-h-[100vh] rounded-2xl overflow-hidden border border-white/10 bg-slate-900/70">
+              {TAVUS_DEPLOYMENT_ID ? (
+                <tavus-embed deployment-id={TAVUS_DEPLOYMENT_ID} override-config={TAVUS_OVERRIDE_CONFIG} />
+              ) : (
+                <div className="flex h-full items-center justify-center p-6 text-slate-300">The live agent isn't set up yet.</div>
+              )}
+            </div>
+          </section>
           <div className="grid md:grid-cols-3 gap-6 mb-16">
             {pillars.map(({ icon: Icon, title, text }) => (
               <article key={title} className="rounded-2xl border border-white/10 bg-slate-900/70 backdrop-blur-sm p-6">
