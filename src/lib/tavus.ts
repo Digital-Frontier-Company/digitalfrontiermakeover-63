@@ -1,5 +1,5 @@
 // Tavus PAL deployment shown on the Voices page (not a secret).
-export const TAVUS_DEPLOYMENT_ID = "45c17f2b-4c03-4406-b2ec-819a43525ca5";
+export const TAVUS_DEPLOYMENT_ID = "9496e353-4256-4f91-8cd9-19163fee8490";
 
 export const TAVUS_OVERRIDE_CONFIG = JSON.stringify({
   customization: {
