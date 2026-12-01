@@ -109,6 +109,7 @@ const Footer = () => {
               {[
                 { to: "/about-us", label: "About Us" },
                 { to: "/team-expertise", label: "Our Team" },
+                { to: "/voices", label: "Voices" },
                 { to: "/contact", label: "Contact" },
                 { to: "/memphis-digital-marketing", label: "Memphis Marketing" },
                 { to: "/collierville-seo-services", label: "Collierville SEO" },

@@ -74,6 +74,7 @@ const MemphisDigitalMarketing = lazy(() => import('./pages/MemphisDigitalMarketi
 const ColliervilleSEO = lazy(() => import('./pages/ColliervilleSEO'));
 const GermantownDigitalMarketing = lazy(() => import('./pages/GermantownDigitalMarketing'));
 const TeamExpertise = lazy(() => import('./pages/TeamExpertise'));
+const Voices = lazy(() => import('./pages/Voices'));
 const CompleteAEOGuide = lazy(() => import('./pages/CompleteAEOGuide'));
 const NotFound = lazy(() => import('@/pages/NotFound'));
 const ModernContactForm = lazy(() => import('@/pages/ModernContactForm'));
@@ -157,6 +158,7 @@ const pageComponents: Record<string, ComponentType> = {
   ColliervilleSEO,
   GermantownDigitalMarketing,
   TeamExpertise,
+  Voices,
   CompleteAEOGuide,
   ModernContactForm,
   WebCreative,

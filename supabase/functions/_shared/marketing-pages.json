@@ -58,6 +58,17 @@
       "changefreq": "monthly"
     },
     {
+      "path": "/voices",
+      "component": "Voices",
+      "title": "Voices | Digital Frontier",
+      "description": "Stories, perspectives and conversations from the people Digital Frontier works with and learns from.",
+      "category": "Main pages",
+      "indexable": true,
+      "mcp": true,
+      "priority": 0.6,
+      "changefreq": "monthly"
+    },
+    {
       "path": "/faq",
       "component": "FAQ",
       "title": "Digital Frontier FAQ",
