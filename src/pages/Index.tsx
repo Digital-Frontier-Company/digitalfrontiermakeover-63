@@ -11,7 +11,7 @@ import { motion, useScroll, useTransform, useAnimation } from 'framer-motion';
 import BlogPromoBlock from "@/components/BlogPromoBlock";
 import digitalFrontierLogo from "@/assets/digital-frontier-company-logo.png";
 import gumroadLogo from "@/assets/gumroad-logo.png";
-import { HOME_TAVUS_DEPLOYMENT_ID, TAVUS_OVERRIDE_CONFIG } from "@/lib/tavus";
+import { TAVUS_DEPLOYMENT_ID, TAVUS_OVERRIDE_CONFIG } from "@/lib/tavus";
 
 // TypewriterText component with line break support
 const TypewriterText = ({
@@ -424,8 +424,8 @@ const Index = () => {
             </p>
           </div>
           <div className="w-full aspect-[9/16] md:aspect-video max-h-[100vh] rounded-2xl overflow-hidden border border-white/10 bg-slate-900/70">
-            {HOME_TAVUS_DEPLOYMENT_ID ? (
-              <tavus-embed deployment-id={HOME_TAVUS_DEPLOYMENT_ID} override-config={TAVUS_OVERRIDE_CONFIG} />
+            {TAVUS_DEPLOYMENT_ID ? (
+              <tavus-embed deployment-id={TAVUS_DEPLOYMENT_ID} override-config={TAVUS_OVERRIDE_CONFIG} />
             ) : (
               <div className="flex h-full items-center justify-center p-6 text-slate-300">The live agent isn't set up yet.</div>
             )}
