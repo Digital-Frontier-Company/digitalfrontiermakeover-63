@@ -11,6 +11,7 @@ import { motion, useScroll, useTransform, useAnimation } from 'framer-motion';
 import BlogPromoBlock from "@/components/BlogPromoBlock";
 import digitalFrontierLogo from "@/assets/digital-frontier-company-logo.png";
 import gumroadLogo from "@/assets/gumroad-logo.png";
+import { TAVUS_DEPLOYMENT_ID, TAVUS_OVERRIDE_CONFIG } from "@/lib/tavus";
 
 // TypewriterText component with line break support
 const TypewriterText = ({
@@ -407,6 +408,26 @@ const Index = () => {
           </div>
         </div>
       </div>
+
+      {/* LIVE AI CONVERSATION */}
+      <section aria-labelledby="home-ai-agent" className="relative z-[1] py-20 px-6 bg-[#0a0e1a]/80 backdrop-blur-sm border-t border-white/[0.07]">
+        <div className="max-w-5xl mx-auto">
+          <div className="max-w-2xl mb-8">
+            <span className="inline-block font-mono text-xs uppercase tracking-[0.2em] text-secondary bg-secondary/10 border border-secondary/30 rounded-full px-4 py-1 mb-5">
+              Live AI Conversation
+            </span>
+            <h2 id="home-ai-agent" className="font-heading text-3xl md:text-4xl font-bold text-white mb-4">
+              Talk with Digital Frontier
+            </h2>
+            <p className="text-slate-300 leading-relaxed">
+              Have a live, face-to-face conversation about growing your business with AI. Press start and allow your camera and microphone.
+            </p>
+          </div>
+          <div className="w-full aspect-[9/16] md:aspect-video max-h-[100vh] rounded-2xl overflow-hidden border border-white/10 bg-slate-900/70">
+            <tavus-embed deployment-id={TAVUS_DEPLOYMENT_ID} override-config={TAVUS_OVERRIDE_CONFIG} />
+          </div>
+        </div>
+      </section>
 
       {/* PROBLEM SECTION */}
       <section id="problem" className="py-20 relative z-[1] backdrop-blur-sm" style={{ backgroundColor: 'rgba(17,34,54,0.80)' }}>
