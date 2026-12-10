@@ -21,6 +21,7 @@ export type Database = {
           updated_at: string
           window_started_at: string
         }
+        ComputedFields: never
         Insert: {
           key_hash: string
           request_count: number
@@ -43,10 +44,11 @@ export type Database = {
           id: string
           message: string | null
           name: string | null
-          payload: Json
+          payload: NonNullable<Json>
           source_url: string | null
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -54,7 +56,7 @@ export type Database = {
           id?: string
           message?: string | null
           name?: string | null
-          payload?: Json
+          payload?: NonNullable<Json>
           source_url?: string | null
           user_agent?: string | null
         }
@@ -65,7 +67,7 @@ export type Database = {
           id?: string
           message?: string | null
           name?: string | null
-          payload?: Json
+          payload?: NonNullable<Json>
           source_url?: string | null
           user_agent?: string | null
         }
@@ -81,6 +83,7 @@ export type Database = {
           name: string
           sort_order: number | null
         }
+        ComputedFields: never
         Insert: {
           color?: string | null
           created_at?: string
@@ -121,6 +124,7 @@ export type Database = {
           updated_date: string | null
           view_count: number | null
         }
+        ComputedFields: never
         Insert: {
           author?: string | null
           category: string
@@ -168,6 +172,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
