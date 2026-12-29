@@ -16,6 +16,7 @@ import { TurnstileWidget } from "@/components/TurnstileWidget";
 import { useToast } from "@/hooks/use-toast";
 import { useTurnstile } from "@/hooks/useTurnstile";
 import { submitLead } from "@/lib/contact-leads";
+import { auditLabel } from "@/lib/contractor-services";
 import { motion } from 'framer-motion';
 
 // Define form validation schema
@@ -40,6 +41,7 @@ const formSchema = z.object({
 });
 const Contact = () => {
   const location = useLocation();
+  const auditRequested = new URLSearchParams(location.search).get("service") === "on-site-ai";
   const {
     toast
   } = useToast();
@@ -74,11 +76,16 @@ const Contact = () => {
       email: "",
       phone: "",
       company: "",
-      service: "",
+      service: auditRequested ? "on-site-ai" : "",
       message: "",
       consent: false
     }
   });
+
+  const showAudit = form.watch("service") === "on-site-ai";
+  React.useEffect(() => {
+    if (auditRequested) form.setValue("service", "on-site-ai");
+  }, [auditRequested, form]);
 
   // Form submission handler
   async function onSubmit(values: z.infer<typeof formSchema>) {
@@ -96,7 +103,7 @@ const Contact = () => {
       await submitLead({
         name: values.name,
         email: values.email,
-        message: `Phone: ${values.phone || 'Not provided'}\nCompany: ${values.company || 'Not provided'}\nService Interest: ${values.service}\nMessage: ${values.message}\nConsent: ${values.consent}`,
+        message: `Phone: ${values.phone || 'Not provided'}\nCompany: ${values.company || 'Not provided'}\nService Interest: ${values.service === "on-site-ai" ? auditLabel : values.service}\nMessage: ${values.message}\nConsent: ${values.consent}`,
         form_type: "contact",
         turnstile_token: turnstileToken,
       });
@@ -250,27 +257,41 @@ const Contact = () => {
             
           </div>
           <h2 className="text-4xl md:text-5xl font-bold mb-4 text-gradient bg-gradient-to-r from-electric-azure to-electric-purple bg-clip-text text-transparent">
-            DIGITAL FRONTIER CONTACT
+            {showAudit ? auditLabel : "DIGITAL FRONTIER CONTACT"}
           </h2>
           <div className="h-1 w-32 bg-electric-azure mx-auto rounded-full mb-4 shadow-neon-sm"></div>
           <p className="text-xl text-soft-white/80 max-w-3xl mx-auto">
-            Ready to Transform Your Digital Presence? Let's create your digital breakthrough together.
+            {showAudit
+              ? "We’ll walk through one task with you and show a demo using sample records with private details removed."
+              : "Ready to Transform Your Digital Presence? Let's create your digital breakthrough together."}
           </p>
         </motion.div>
 
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
             {/* Contact form section */}
-            <div className="md:col-span-7" id="contact-form" ref={formRef}>
+            <div className="md:col-span-7 scroll-mt-24" id="contact-form" ref={formRef}>
               <Card className="backdrop-blur-sm border-electric-azure/20 bg-card/90 overflow-hidden">
                 {/* Neon top border */}
                 <div className="h-1 bg-gradient-to-r from-electric-azure to-electric-purple"></div>
-                <CardContent className="p-8 relative">
+                <CardContent className="p-4 sm:p-8 relative">
                   {/* Grid pattern overlay */}
                   <div className="absolute inset-0 opacity-5" style={{
                   backgroundImage: `linear-gradient(rgba(0, 255, 255, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 255, 255, 0.1) 1px, transparent 1px)`,
                   backgroundSize: '30px 30px'
                 }}></div>
+                  {!import.meta.env.VITE_TURNSTILE_SITE_KEY?.trim() && (
+                    <aside className="relative z-10 mb-6 rounded-xl border border-cyan-300/40 bg-slate-950/90 p-5 text-slate-100">
+                      <h2 className="text-xl font-semibold">{showAudit ? "Request your free AI audit by email" : "Contact us by email"}</h2>
+                      <p className="my-3 text-sm leading-relaxed">
+                        Online submissions are temporarily unavailable. {showAudit ? "Tell us which task takes up the most time each week. Leave out customer names and private files." : "Send us a brief description of what you need."}
+                      </p>
+                      <a className="inline-block break-all font-semibold text-cyan-300 underline underline-offset-4"
+                         href={showAudit ? "mailto:contact@digitalfrontier.app?subject=Free%20AI%20opportunity%20audit" : "mailto:contact@digitalfrontier.app"}>
+                        contact@digitalfrontier.app
+                      </a>
+                    </aside>
+                  )}
                   <Form {...form}>
                     <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 relative z-10">
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -354,13 +375,14 @@ const Contact = () => {
                       field
                     }) => <FormItem>
                             <FormLabel className="block text-sm font-medium text-electric-azure/90 mb-2">Service You're Interested In</FormLabel>
-                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <Select onValueChange={field.onChange} value={field.value}>
                               <FormControl>
                                 <SelectTrigger className="bg-deep-navy border-electric-azure/30 text-white focus:border-electric-azure focus:ring-electric-azure/50">
                                   <SelectValue placeholder="Select a service" />
                                 </SelectTrigger>
                               </FormControl>
                               <SelectContent className="bg-deep-navy border-electric-azure/30">
+                                <SelectItem value="on-site-ai">{auditLabel}</SelectItem>
                                 <SelectItem value="ai-advertising">AI-Powered Advertising</SelectItem>
                                 <SelectItem value="generative-engine">Generative Engine Optimization</SelectItem>
                                 <SelectItem value="ad-funnel">Ad Funnel Blueprint</SelectItem>
@@ -377,11 +399,12 @@ const Contact = () => {
                       field
                     }) => <FormItem>
                             <FormLabel className="block text-sm font-medium text-electric-azure/90 mb-2 flex items-center">
-                              <MessageSquare className="w-4 h-4 mr-2" /> Your Message
+                              <MessageSquare className="w-4 h-4 mr-2" /> {showAudit ? "What task takes up your time?" : "Your Message"}
                             </FormLabel>
                             <FormControl>
-                              <Textarea placeholder="Tell us about your project or questions..." className="min-h-[120px] bg-deep-navy border-electric-azure/30 text-white focus:border-electric-azure focus:ring-electric-azure/50 transition-all duration-300" {...field} />
+                              <Textarea placeholder={showAudit ? "We copy paper haul tickets into Excel every Friday." : "Tell us about your project or questions..."} className="min-h-[120px] bg-deep-navy border-electric-azure/30 text-white focus:border-electric-azure focus:ring-electric-azure/50 transition-all duration-300" {...field} />
                             </FormControl>
+                            {showAudit && <p className="text-sm text-slate-300">A short description is enough. Leave out employee names, customer details and financial information.</p>}
                             <FormMessage />
                           </FormItem>} />
                       

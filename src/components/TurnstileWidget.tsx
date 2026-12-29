@@ -145,7 +145,7 @@ export function TurnstileWidget({
 
   if (!siteKey || loadFailed) {
     return (
-      <p className={className} role="alert">
+      <p className="break-words text-center text-sm text-red-200" role="alert">
         Human verification is temporarily unavailable. Please contact us at
         {" "}
         <a className="underline" href="mailto:contact@digitalfrontier.app">

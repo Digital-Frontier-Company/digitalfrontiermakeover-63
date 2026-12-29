@@ -1,6 +1,7 @@
 
 import React from "react";
 import { Link } from "react-router-dom";
+import { onSiteUrl } from "@/lib/contractor-services";
 import { LazyImage } from "@/components/LazyImage";
 import { Linkedin, Twitter, Facebook, Instagram, Youtube } from "lucide-react";
 import { SiTiktok } from "react-icons/si";
@@ -62,6 +63,11 @@ const Footer = () => {
           <div>
             <h4 className="text-foreground font-semibold text-sm uppercase tracking-wider mb-4">Services</h4>
             <ul className="space-y-2.5">
+              <li>
+                <a href={onSiteUrl} className="text-muted-foreground hover:text-foreground text-sm transition-colors duration-200">
+                  On-Site AI
+                </a>
+              </li>
               {[
                 { to: "/search-engine-optimization", label: "SEO Services" },
                 { to: "/answer-engine-optimization", label: "Answer Engine Optimization" },

@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import PageLayout from "@/components/layout/PageLayout";
+import ContractorServices from "@/components/ContractorServices";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { 
@@ -109,7 +110,7 @@ const DigitalFrontierServices = () => {
   return (
     <PageLayout
       title="Digital Frontier Services | AI-Powered Solutions"
-      subtitle="AI-Powered Solutions for Market Domination"
+      subtitle="AI setup, business automation and digital marketing"
       currentPath="/digital-frontier-services"
       pageType="service"
     >
@@ -118,7 +119,7 @@ const DigitalFrontierServices = () => {
         <section className="text-center">
           <h2 className="text-4xl md:text-5xl font-bold text-slate-100 mb-4">Digital Frontier Services</h2>
           <p className="text-xl text-slate-300 max-w-4xl mx-auto mb-10">
-            AI-Powered Solutions for Market Domination. From custom AI agents to strategic marketing, we engineer your path to digital supremacy.
+            Find help with job paperwork, office tasks and reaching local customers.
           </p>
 
           {/* Filter Buttons */}
@@ -137,6 +138,8 @@ const DigitalFrontierServices = () => {
             ))}
           </div>
         </section>
+
+        {activeFilter !== "marketing" && <ContractorServices />}
 
         {/* Services Grid */}
         <section>
