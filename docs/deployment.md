@@ -5,13 +5,13 @@
 | Concern | Authority |
 | --- | --- |
 | Application source and review | GitHub `Digital-Frontier-Company/digitalfrontiermakeover-63`, `main` |
-| Application build and production hosting | Lovable project `fe32ed26-5837-4605-8222-0d59d2ebc19a` |
+| Current public host until DNS cutover | Lovable project `fe32ed26-5837-4605-8222-0d59d2ebc19a` |
 | Database and Edge Functions | Supabase project `uplseuoqgcwxpsylrirr` |
 | DNS | Hostinger nameservers `ns1.dns-parking.com` and `ns2.dns-parking.com` |
 | Primary URL | `https://digitalfrontier.app` |
 | Operational documentation | Notion, linked from the release handoff |
 
-Vercel is not an authority for the Digital Frontier marketing site. Do not create a second production deployment there.
+Digital Frontier is moving to the GitHub-connected Vercel project digital-frontier-app. Verify https://digital-frontier-app.vercel.app before moving the domain. Keep the existing public deployment available for rollback.
 
 ### Legacy Lovable project quarantine
 
@@ -25,7 +25,7 @@ Configure these in the hosting provider named below. Never commit their values.
 
 | Variable | Provider | Purpose |
 | --- | --- | --- |
-| `VITE_TURNSTILE_SITE_KEY` | Lovable build environment | Browser Turnstile widget |
+| `VITE_TURNSTILE_SITE_KEY` | Vercel build environment | Browser Turnstile widget |
 | `TURNSTILE_SECRET_KEY` | Supabase Edge Function | Server-side Turnstile verification |
 | `RATE_LIMIT_HMAC_KEY` | Supabase Edge Function | Dedicated HMAC key for pseudonymous rate-limit subjects |
 | `RESEND_API_KEY` | Supabase Edge Function | Contact notification delivery |
@@ -41,11 +41,11 @@ Rotate or disable the legacy public Lindy webhook after the hardened contact flo
 3. Require the `CI / validate` and `Database / migration-reset` checks.
 4. Review security-sensitive changes in `supabase/`, contact forms, and MCP tools.
 5. Merge only after all checks pass and conversations are resolved.
-6. Confirm Lovable has synchronized the exact merged GitHub SHA.
+6. Confirm Vercel has built the exact merged GitHub SHA.
 7. Apply new Supabase migrations once, then deploy changed Edge Functions.
-8. Publish the synchronized Lovable build.
+8. Test the Vercel production URL, including form verification and delivery. An email link alone does not pass the form check.
 9. Verify the smoke-test matrix below from an uncached network.
-10. Record the deployed GitHub SHA, Lovable deployment ID, Supabase function versions, and rollback point in Notion.
+10. Record the deployed GitHub SHA, Vercel deployment ID, Supabase function versions, and rollback point in Notion.
 
 ## Smoke-test matrix
 
@@ -59,12 +59,12 @@ Rotate or disable the legacy public Lindy webhook after the hardened contact flo
 
 ## DNS completion
 
-The apex currently resolves to Lovable. The `www` hostname must first be added as a custom domain in Lovable so a certificate can be issued. Then create exactly the DNS record Lovable provides in Hostinger and configure a single permanent redirect from `www` to the apex. Do not point DNS before certificate validation.
+After checks pass, attach both hostnames to the verified Vercel project and configure www to redirect to the apex. Record the old web records and TTLs. Use the current project-specific DNS recommendations at Hostinger. Preserve mail, verification records and nameservers. Check certificates, redirects and lead delivery again before retiring Lovable.
 
 ## Rollback
 
 - Revert the merge commit in GitHub; do not rewrite `main`.
-- Publish the last known-good Lovable commit.
+- Restore the previous Vercel deployment or restore the saved Hostinger web records while the Lovable deployment is available.
 - Edge Functions can be redeployed from the previous GitHub revision.
 - Database migrations are forward-only. Write an explicit compensating migration; never reset or repair the production ledger.
 - Re-run the smoke-test matrix and document the incident and rollback in Notion.
