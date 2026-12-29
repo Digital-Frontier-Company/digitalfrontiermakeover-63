@@ -3,7 +3,7 @@
  */
 
 import type { Plugin } from 'vite';
-import type { OutputBundle, PreRenderedAsset, PreRenderedChunk } from 'rollup';
+import type { OutputBundle, PreRenderedAsset, PreRenderedChunk } from 'rolldown';
 
 /**
  * Image compression plugin for Vite build process

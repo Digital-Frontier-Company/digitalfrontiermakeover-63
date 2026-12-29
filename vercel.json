@@ -1,0 +1,307 @@
+{
+  "redirects": [
+    {
+      "source": "/sitemap",
+      "destination": "/site-map",
+      "statusCode": 301
+    },
+    {
+      "source": "/authors",
+      "destination": "/about-us",
+      "statusCode": 301
+    },
+    {
+      "source": "/memphis-digital-marketing-agency",
+      "destination": "/memphis-digital-marketing",
+      "statusCode": 301
+    },
+    {
+      "source": "/ai-implementation-consulting",
+      "destination": "/services/ai-implementation-consulting",
+      "statusCode": 301
+    },
+    {
+      "source": "/answer-engine-optimization-and-digital-marketing-services",
+      "destination": "/pricing",
+      "statusCode": 301
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/about-us",
+      "destination": "/about-us/index.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact/index.html"
+    },
+    {
+      "source": "/pricing",
+      "destination": "/pricing/index.html"
+    },
+    {
+      "source": "/team-expertise",
+      "destination": "/team-expertise/index.html"
+    },
+    {
+      "source": "/voices",
+      "destination": "/voices/index.html"
+    },
+    {
+      "source": "/faq",
+      "destination": "/faq/index.html"
+    },
+    {
+      "source": "/newsletter",
+      "destination": "/newsletter/index.html"
+    },
+    {
+      "source": "/site-map",
+      "destination": "/site-map/index.html"
+    },
+    {
+      "source": "/digital-frontier-services",
+      "destination": "/digital-frontier-services/index.html"
+    },
+    {
+      "source": "/digital-marketing",
+      "destination": "/digital-marketing/index.html"
+    },
+    {
+      "source": "/answer-engine-optimization",
+      "destination": "/answer-engine-optimization/index.html"
+    },
+    {
+      "source": "/generative-engine-optimization",
+      "destination": "/generative-engine-optimization/index.html"
+    },
+    {
+      "source": "/search-engine-optimization",
+      "destination": "/search-engine-optimization/index.html"
+    },
+    {
+      "source": "/ai-and-digital-marketing",
+      "destination": "/ai-and-digital-marketing/index.html"
+    },
+    {
+      "source": "/crypto-marketing",
+      "destination": "/crypto-marketing/index.html"
+    },
+    {
+      "source": "/ai-voice-assistants",
+      "destination": "/ai-voice-assistants/index.html"
+    },
+    {
+      "source": "/web-creative",
+      "destination": "/web-creative/index.html"
+    },
+    {
+      "source": "/saas-ai-agent-packages",
+      "destination": "/saas-ai-agent-packages/index.html"
+    },
+    {
+      "source": "/services/ai-implementation-consulting",
+      "destination": "/services/ai-implementation-consulting/index.html"
+    },
+    {
+      "source": "/services/digital-marketing-strategy",
+      "destination": "/services/digital-marketing-strategy/index.html"
+    },
+    {
+      "source": "/services/predictive-analytics-agent",
+      "destination": "/services/predictive-analytics-agent/index.html"
+    },
+    {
+      "source": "/resources/content-creation-agent",
+      "destination": "/resources/content-creation-agent/index.html"
+    },
+    {
+      "source": "/ai-plans",
+      "destination": "/ai-plans/index.html"
+    },
+    {
+      "source": "/contact-for-digital-marketing",
+      "destination": "/contact-for-digital-marketing/index.html"
+    },
+    {
+      "source": "/memphis-digital-marketing",
+      "destination": "/memphis-digital-marketing/index.html"
+    },
+    {
+      "source": "/germantown-digital-marketing",
+      "destination": "/germantown-digital-marketing/index.html"
+    },
+    {
+      "source": "/collierville-seo-services",
+      "destination": "/collierville-seo-services/index.html"
+    },
+    {
+      "source": "/ad-funnel-blueprint",
+      "destination": "/ad-funnel-blueprint/index.html"
+    },
+    {
+      "source": "/gtm-strategy-blueprint",
+      "destination": "/gtm-strategy-blueprint/index.html"
+    },
+    {
+      "source": "/complete-aeo-guide-2025",
+      "destination": "/complete-aeo-guide-2025/index.html"
+    },
+    {
+      "source": "/seo-vs-aeo-vs-geo",
+      "destination": "/seo-vs-aeo-vs-geo/index.html"
+    },
+    {
+      "source": "/emotional-marketing-playbook",
+      "destination": "/emotional-marketing-playbook/index.html"
+    },
+    {
+      "source": "/ai-prompt-templates",
+      "destination": "/ai-prompt-templates/index.html"
+    },
+    {
+      "source": "/information-architecture-prompts",
+      "destination": "/information-architecture-prompts/index.html"
+    },
+    {
+      "source": "/user-experience-prompts",
+      "destination": "/user-experience-prompts/index.html"
+    },
+    {
+      "source": "/influencer-marketing-2025",
+      "destination": "/influencer-marketing-2025/index.html"
+    },
+    {
+      "source": "/browse-playbooks",
+      "destination": "/browse-playbooks/index.html"
+    },
+    {
+      "source": "/blog",
+      "destination": "/blog/index.html"
+    },
+    {
+      "source": "/insights",
+      "destination": "/insights/index.html"
+    },
+    {
+      "source": "/blog/death-of-traditional-ads",
+      "destination": "/blog/death-of-traditional-ads/index.html"
+    },
+    {
+      "source": "/blog/aeo-crypto-marketing",
+      "destination": "/blog/aeo-crypto-marketing/index.html"
+    },
+    {
+      "source": "/blog/digital-marketing-revolution-july-2025",
+      "destination": "/blog/digital-marketing-revolution-july-2025/index.html"
+    },
+    {
+      "source": "/blog/digital-marketing-revolution-2025-privacy",
+      "destination": "/blog/digital-marketing-revolution-2025-privacy/index.html"
+    },
+    {
+      "source": "/blog/ai-revolution-digital-marketing-2025",
+      "destination": "/blog/ai-revolution-digital-marketing-2025/index.html"
+    },
+    {
+      "source": "/blog/ai-truth-gap",
+      "destination": "/blog/ai-truth-gap/index.html"
+    },
+    {
+      "source": "/blog/ai-citation-crisis",
+      "destination": "/blog/ai-citation-crisis/index.html"
+    },
+    {
+      "source": "/blog/protecting-from-ai-misinformation",
+      "destination": "/blog/protecting-from-ai-misinformation/index.html"
+    },
+    {
+      "source": "/blog/ai-accountability-future",
+      "destination": "/blog/ai-accountability-future/index.html"
+    },
+    {
+      "source": "/blog/marketing-agencies-essential-business-growth-2025",
+      "destination": "/blog/marketing-agencies-essential-business-growth-2025/index.html"
+    },
+    {
+      "source": "/blog/ai-driven-risk-management-business-resilience",
+      "destination": "/blog/ai-driven-risk-management-business-resilience/index.html"
+    },
+    {
+      "source": "/blog/mastering-digital-marketing",
+      "destination": "/blog/mastering-digital-marketing/index.html"
+    },
+    {
+      "source": "/blog/tax-reduction-wealth-building-guide",
+      "destination": "/blog/tax-reduction-wealth-building-guide/index.html"
+    },
+    {
+      "source": "/blog/blockchain-ai-real-estate-revolution",
+      "destination": "/blog/blockchain-ai-real-estate-revolution/index.html"
+    },
+    {
+      "source": "/psychological-digital-marketing-insights",
+      "destination": "/psychological-digital-marketing-insights/index.html"
+    },
+    {
+      "source": "/ai-bias-in-advertising",
+      "destination": "/ai-bias-in-advertising/index.html"
+    },
+    {
+      "source": "/recommender-system",
+      "destination": "/recommender-system/index.html"
+    },
+    {
+      "source": "/recommender-system-generalization",
+      "destination": "/recommender-system-generalization/index.html"
+    },
+    {
+      "source": "/digital-frontier-where-crypto-ai-and-marketing-collide",
+      "destination": "/digital-frontier-where-crypto-ai-and-marketing-collide/index.html"
+    },
+    {
+      "source": "/kpis",
+      "destination": "/kpis/index.html"
+    },
+    {
+      "source": "/technical",
+      "destination": "/technical/index.html"
+    },
+    {
+      "source": "/evolution",
+      "destination": "/evolution/index.html"
+    },
+    {
+      "source": "/regulations",
+      "destination": "/regulations/index.html"
+    },
+    {
+      "source": "/sectors",
+      "destination": "/sectors/index.html"
+    },
+    {
+      "source": "/future",
+      "destination": "/future/index.html"
+    },
+    {
+      "source": "/docs",
+      "destination": "/docs/index.html"
+    },
+    {
+      "source": "/ia-dashboard",
+      "destination": "/ia-dashboard/index.html"
+    },
+    {
+      "source": "/terms-of-service",
+      "destination": "/terms-of-service/index.html"
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy-policy/index.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
