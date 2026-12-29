@@ -4,6 +4,8 @@ import { Helmet } from "react-helmet-async";
 import useFaqToggle from "@/hooks/useFaqToggle";
 import { LazyImage } from "@/components/LazyImage";
 import HomePageHTML from "@/components/HomePageHTML";
+import ContractorServices from "@/components/ContractorServices";
+import { auditPath } from "@/lib/contractor-services";
 import { IMAGE_SIZES, getImageDimensions } from "@/utils/imageOptimization";
 import Typed from 'typed.js';
 import { ChevronDown, Zap, Target, Rocket, TrendingUp, Users, Award, Check, DollarSign, BarChart3, Sprout, RotateCcw, Gem, Settings, TrendingDown, Clock, Shield, Star, Sparkles, Brain, Mic, Search, BookOpen, Code, ArrowRight, AlertTriangle } from 'lucide-react';
@@ -378,8 +380,13 @@ const Index = () => {
           <p className="text-sm text-muted-foreground">
             Free 30-minute strategy session · No sales pitch
           </p>
+          <Link to={auditPath} className="mt-6 inline-flex items-center gap-2 font-semibold text-cyan-300 hover:underline">
+            New · On-Site AI for businesses · Get a free audit and demo <ArrowRight className="shrink-0" size={18} aria-hidden="true" />
+          </Link>
         </div>
       </section>
+
+      <ContractorServices />
 
       {/* LANE STATS BAR */}
       <div className="relative z-[1] border-t bg-[#0a0e1a]/80 backdrop-blur-sm" style={{ borderColor: 'rgba(255,255,255,0.07)' }}>
@@ -820,10 +827,10 @@ const Index = () => {
             viewport={{ once: true }}
           >
             <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-4">
-              Two things. Done right.
+              Marketing and market news
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              We don't try to do everything. We're focused on two lanes — each one built around a real outcome, not a deliverable list.
+              Help local customers find your business or follow the market trends that affect it.
             </p>
           </motion.div>
 
