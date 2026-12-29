@@ -1173,13 +1173,10 @@ const Index = () => {
         </div>
       </section>
 
-      {/* STICKY MOBILE FOOTER CTA */}
-      <div className="sticky-cta fixed bottom-0 left-0 right-0 z-50 md:hidden bg-electric-azure text-deep-navy text-center py-4 font-semibold shadow-lg">
-        <Link to="/modern-contact-form" className="block">
-          Ready to Transform? Talk to an Expert
+      <div className="px-6 py-6 text-center md:hidden">
+        <Link to="/contact" className="inline-block rounded-xl bg-cyan-300 px-6 py-3 font-semibold text-slate-950 hover:bg-cyan-200">
+          Talk to Digital Frontier
         </Link>
-        {/* Progress bar */}
-        <div className="absolute bottom-0 left-0 h-1 bg-signal-lime w-1/3 transition-all duration-300"></div>
       </div>
 
 
